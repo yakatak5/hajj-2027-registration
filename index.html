@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muslim World Adventures — Hajj 2027 / 1448H Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:       #b8943f;
+      --gold-light: #d4b06a;
+      --green:      #1a3a2e;
+      --green-mid:  #254d3c;
+      --cream:      #faf7f2;
+      --ink:        #1c1c1c;
+      --muted:      #6b6b6b;
+      --border:     #ddd5c4;
+      --error:      #c0392b;
+      --radius:     6px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ── Hero image ── */
+    .hero-image {
+      width: 100%;
+      max-height: 320px;
+      overflow: hidden;
+      display: block;
+      line-height: 0;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      transform: scale(1.8);
+      transform-origin: center 45%;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--green);
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Kaaba_mirror_edit_jj.jpg/1280px-Kaaba_mirror_edit_jj.jpg');
+      background-size: cover;
+      background-position: center 45%;
+      opacity: 0.18;
+      z-index: 0;
+    }
+
+    .header-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-ornament {
+      display: block;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .header-ornament svg {
+      width: 56px;
+      height: 56px;
+      opacity: 0.85;
+    }
+
+    .header h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .header h1 em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold-light);
+      font-size: 0.78em;
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .header-rule {
+      width: 48px;
+      height: 2px;
+      background: var(--gold);
+      margin: 18px auto 20px;
+    }
+
+    .header p {
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .required-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 14px;
+    }
+
+    /* ── Card ── */
+    .card {
+      max-width: 680px;
+      margin: 32px auto 48px;
+      padding: 0 16px;
+    }
+
+    .section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 36px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 540px) {
+      .section { padding: 24px 20px; }
+    }
+
+    .section-title {
+      font-family: 'Lora', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--green);
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title svg {
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    /* ── Fields ── */
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    label .req {
+      color: var(--gold);
+      margin-left: 3px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      appearance: none;
+      outline: none;
+    }
+
+    input::placeholder { color: #b0a99a; }
+
+    input:focus,
+    select:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(37, 77, 60, 0.1);
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 5px solid transparent;
+      border-top-color: var(--muted);
+      pointer-events: none;
+    }
+
+    select { padding-right: 36px; cursor: pointer; }
+
+    /* ── Radio group ── */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .radio-group.inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .radio-option:hover { border-color: var(--green-mid); background: #f5f9f7; }
+
+    .radio-option input[type="radio"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .radio-option span {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: var(--green);
+      background: #f0f7f4;
+    }
+
+    /* ── Notice banner ── */
+    .notice {
+      background: #fff9ee;
+      border: 1px solid #e8d498;
+      border-left: 3px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: #6b5710;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      background: #f7f9f8;
+      border: 1px solid #c8d9d2;
+      border-left: 3px solid var(--green);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      font-size: 0.84rem;
+      color: #2e2e2e;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .disclaimer-title {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--green);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .disclaimer p {
+      margin-bottom: 10px;
+    }
+
+    .disclaimer-section {
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px solid #dce8e3;
+    }
+
+    .disclaimer-subhead {
+      font-weight: 600;
+      font-size: 0.83rem;
+      color: var(--green-mid);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .disclaimer ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .disclaimer ul li {
+      margin-bottom: 8px;
+    }
+
+    .disclaimer-source {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 14px !important;
+      padding-top: 12px;
+      border-top: 1px solid #dce8e3;
+    }
+
+    .disclaimer-source a {
+      color: var(--green);
+      text-underline-offset: 3px;
+    }
+
+    /* ── Submit ── */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    button[type="submit"] {
+      background: var(--green);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 13px 36px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover { background: var(--green-mid); }
+    button[type="submit"]:active { transform: scale(0.98); }
+
+    button[type="reset"] {
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.15s;
+    }
+
+    button[type="reset"]:hover { color: var(--error); }
+
+    /* ── Success state ── */
+    #success {
+      display: none;
+      max-width: 680px;
+      margin: 60px auto;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    #success .tick {
+      width: 64px;
+      height: 64px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    #success h2 {
+      font-family: 'Lora', serif;
+      font-size: 1.5rem;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    #success p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      font-size: 0.78rem;
+      color: #aaa;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Validation ── */
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--error);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field.invalid input,
+    .field.invalid select {
+      border-color: var(--error);
+    }
+
+    .field.invalid .field-error { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="hero-image">
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Kaaba_mirror_edit_jj.jpg/1280px-Kaaba_mirror_edit_jj.jpg"
+    alt="The Kaaba at Masjid al-Haram, Mecca"
+    onerror="this.closest('.hero-image').style.display='none'"
+  />
+</div>
+
+<header class="header">
+  <div class="header-inner">
+    <span class="header-ornament">
+      <!-- Minimal Islamic arch / crescent icon -->
+      <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="28" cy="28" r="27" stroke="#b8943f" stroke-width="1.5" fill="none"/>
+        <path d="M28 10 C18 14 14 22 14 28 C14 37 20 44 28 46 C22 44 18 37 18 28 C18 20 22 14 28 10Z" fill="#b8943f" opacity="0.9"/>
+        <circle cx="34" cy="18" r="3" fill="#b8943f"/>
+      </svg>
+    </span>
+    <h1>
+      Muslim World Adventures
+      <em>presents &nbsp;·&nbsp; Hajj 2027 / 1448H</em>
+    </h1>
+    <div class="header-rule"></div>
+    <p>Please fill out this registration form to join the Muslim World Adventures Hajj 2027 / 1448H interest list. We will be in touch with full package details soon.</p>
+    <p class="required-note">* Indicates required question</p>
+  </div>
+</header>
+
+<main>
+  <div class="card" id="form-card">
+    <form id="reg-form" novalidate>
+
+      <!-- Personal info -->
+      <div class="section">
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          Personal Information
+        </div>
+
+        <div class="field" id="field-name">
+          <label for="name">Full name as per passport <span class="req">*</span></label>
+          <input type="text" id="name" name="name" placeholder="As it appears on your passport" autocomplete="name" />
+          <div class="field-error">Please enter your full name as per your passport.</div>
+        </div>
+
+        <div class="field" id="field-mobile">
+          <label for="mobile">Mobile number with country code <span class="req">*</span></label>
+          <input type="tel" id="mobile" name="mobile" placeholder="+1 555 000 0000" autocomplete="tel" />
+          <div class="field-error">Please enter a valid mobile number including country code.</div>
+        </div>
+
+        <div class="field" id="field-email">
+          <label for="email">Email address <span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+          <div class="field-error">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field" id="field-city">
+          <label for="city">City of residence <span class="req">*</span></label>
+          <input type="text" id="city" name="city" placeholder="e.g. Chicago" autocomplete="address-level2" />
+          <div class="field-error">Please enter your city of residence.</div>
+        </div>
+
+        <div class="field" id="field-country-residence">
+          <label for="country-residence">Country of residence <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select id="country-residence" name="country_residence">
+              <option value="" disabled selected>Select a country</option>
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+              <option value="uk">UK — United Kingdom</option>
+              <option value="za">South Africa</option>
+              <option value="au">Australia</option>
+              <option value="sg">Singapore</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field-error">Please select your country of residence.</div>
+        </div>
+
+        <div class="field" id="field-passport-type">
+          <label>Passport type <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="passport_type" value="us" />        <span>🇺🇸 United States</span></label>
+            <label class="radio-option"><input type="radio" name="passport_type" value="ca" />        <span>🇨🇦 Canadian</span></label>
+            <label class="radio-option"><input type="radio" name="passport_type" value="uk" />        <span>🇬🇧 British (UK)</span></label>
+            <label class="radio-option"><input type="radio" name="passport_type" value="za" />        <span>🇿🇦 South African</span></label>
+            <label class="radio-option"><input type="radio" name="passport_type" value="au" />        <span>🇦🇺 Australian</span></label>
+            <label class="radio-option"><input type="radio" name="passport_type" value="sg" />        <span>🇸🇬 Singaporean</span></label>
+            <label class="radio-option"><input type="radio" name="passport_type" value="other" />     <span>Other</span></label>
+          </div>
+          <div class="field-error">Please select your passport type.</div>
+        </div>
+      </div>
+
+      <!-- Travel info -->
+      <div class="section">
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91A16 16 0 0 0 14.09 16l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Travel Details
+        </div>
+
+        <div class="field" id="field-performed-hajj">
+          <label>Have you ever performed Hajj? <span class="req">*</span></label>
+          <div class="radio-group inline">
+            <label class="radio-option"><input type="radio" name="performed_hajj" value="yes" /> <span>Yes</span></label>
+            <label class="radio-option"><input type="radio" name="performed_hajj" value="no" />  <span>No — this will be my first time</span></label>
+          </div>
+          <div class="field-error">Please select an option.</div>
+        </div>
+
+        <div class="field" id="field-hajj-year" style="display:none;">
+          <label for="hajj-year">What year did you perform Hajj? <span class="req">*</span></label>
+          <input type="text" id="hajj-year" name="hajj_year" placeholder="e.g. 2019" maxlength="4" style="max-width:160px;" />
+          <div class="field-error">Please enter the year you performed Hajj.</div>
+        </div>
+
+        <div class="field" id="field-group-size">
+          <label>Number of people traveling with you <span class="req">*</span></label>
+          <div class="radio-group inline">
+            <label class="radio-option"><input type="radio" name="group_size" value="1" /> <span>1 — Just me</span></label>
+            <label class="radio-option"><input type="radio" name="group_size" value="2" /> <span>2</span></label>
+            <label class="radio-option"><input type="radio" name="group_size" value="3" /> <span>3</span></label>
+            <label class="radio-option"><input type="radio" name="group_size" value="4" /> <span>4</span></label>
+            <label class="radio-option"><input type="radio" name="group_size" value="5" /> <span>5</span></label>
+            <label class="radio-option"><input type="radio" name="group_size" value="other" /> <span>Other</span></label>
+          </div>
+          <div class="field-error">Please select the number of travellers.</div>
+        </div>
+
+        <div class="field" id="field-occupancy">
+          <label>Preferred room occupancy <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="occupancy" value="double" /> <span>Double — 2 persons per room</span></label>
+            <label class="radio-option"><input type="radio" name="occupancy" value="triple" /> <span>Triple — 3 persons per room</span></label>
+            <label class="radio-option"><input type="radio" name="occupancy" value="quad" />   <span>Quad — 4 persons per room</span></label>
+          </div>
+          <div class="field-error">Please select your preferred room occupancy.</div>
+        </div>
+
+        <div class="field" id="field-budget">
+          <label>Average package price willing to pay (per person, USD) <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="budget" value="10k-15k" /> <span>$10,000 – $15,000 USD</span></label>
+            <label class="radio-option"><input type="radio" name="budget" value="15k-20k" /> <span>$15,000 – $20,000 USD</span></label>
+            <label class="radio-option"><input type="radio" name="budget" value="20k+" />    <span>$20,000+ USD</span></label>
+          </div>
+          <div class="field-error">Please select your approximate budget per person.</div>
+        </div>
+
+        <div class="field" id="field-departure">
+          <label for="departure">Country of departure 🛫 <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select id="departure" name="departure">
+              <option value="" disabled selected>Select a country</option>
+              <option value="us">United States</option>
+              <option value="ca">Canada</option>
+              <option value="uk">UK — United Kingdom</option>
+              <option value="za">South Africa</option>
+              <option value="au">Australia</option>
+              <option value="sg">Singapore</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field-error">Please select your country of departure.</div>
+        </div>
+
+        <div class="field" id="field-departure-city">
+          <label for="departure-city">City of departure 🛫 <span class="req">*</span></label>
+          <input type="text" id="departure-city" name="departure_city" placeholder="e.g. New York" />
+          <div class="field-error">Please enter your city of departure.</div>
+        </div>
+
+        <div class="field" id="field-departure-state">
+          <label for="departure-state">State of departure 🛫 <span class="req">*</span></label>
+          <input type="text" id="departure-state" name="departure_state" placeholder="e.g. New York" />
+          <div class="field-error">Please enter your state of departure.</div>
+        </div>
+
+        <div class="field" id="field-gateway">
+          <label for="gateway">Desired departure gateway / airport <span class="req">*</span></label>
+          <div class="select-wrap">
+            <select id="gateway" name="gateway">
+              <option value="" disabled selected>Select an airport</option>
+              <option value="JFK">JFK — New York (John F. Kennedy)</option>
+              <option value="IAD">IAD — Washington D.C. (Dulles)</option>
+              <option value="ATL">ATL — Atlanta (Hartsfield-Jackson)</option>
+              <option value="ORD">ORD — Chicago (O'Hare)</option>
+              <option value="IAH">IAH — Houston (George Bush)</option>
+              <option value="DFW">DFW — Dallas / Fort Worth</option>
+              <option value="LAX">LAX — Los Angeles</option>
+              <option value="SFO">SFO — San Francisco</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field-error">Please select your preferred departure airport.</div>
+        </div>
+      </div>
+
+      <!-- Islamic Center -->
+      <div class="section">
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Closest Islamic Center Affiliation
+        </div>
+
+        <div class="field" id="field-masjid-name">
+          <label for="masjid-name">Islamic Center / Masjid name</label>
+          <input type="text" id="masjid-name" name="masjid_name" placeholder="e.g. Islamic Society of North America" />
+        </div>
+
+        <div class="field" id="field-masjid-city">
+          <label for="masjid-city">City</label>
+          <input type="text" id="masjid-city" name="masjid_city" placeholder="e.g. Chicago" />
+        </div>
+
+        <div class="field" id="field-masjid-state">
+          <label for="masjid-state">State</label>
+          <input type="text" id="masjid-state" name="masjid_state" placeholder="e.g. Illinois" />
+        </div>
+      </div>
+
+      <!-- Special Needs -->
+      <div class="section">
+        <div class="section-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Special Needs & Accessibility
+        </div>
+
+        <div class="field" id="field-special-needs">
+          <label>Do you have any special needs? <span class="req">*</span></label>
+          <div class="radio-group inline">
+            <label class="radio-option"><input type="radio" name="special_needs" value="yes" id="special-needs-yes" /> <span>Yes</span></label>
+            <label class="radio-option"><input type="radio" name="special_needs" value="no" />  <span>No</span></label>
+          </div>
+          <div class="field-error">Please select an option.</div>
+        </div>
+
+        <div class="field" id="field-special-needs-detail" style="display:none;">
+          <label for="special-needs-detail">Please explain your special needs <span class="req">*</span></label>
+          <textarea id="special-needs-detail" name="special_needs_detail" rows="4" placeholder="Please describe any medical, mobility, dietary, or other special requirements..." style="width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:0.9rem;color:var(--ink);resize:vertical;outline:none;transition:border-color 0.18s,box-shadow 0.18s;"></textarea>
+          <div class="field-error">Please describe your special needs.</div>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <div class="disclaimer-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Important Information — Please Read Before Registering
+        </div>
+
+        <p><strong>This form registers your interest only.</strong> Submitting it does not confirm a booking or guarantee a Hajj visa.</p>
+
+        <p><strong>📋 Passport validity:</strong> Please ensure your passport is up to date and valid for a minimum of 6 months from your intended travel date. Applications cannot proceed without a valid passport meeting this requirement.</p>
+
+        <p><strong>🔞 Minimum age requirement:</strong> All pilgrims traveling for Hajj must be a minimum of 15 years of age. Travelers under this age will not be eligible to perform Hajj and cannot be included in a booking.</p>
+
+        <p><strong>🗓️ Tentative travel dates:</strong> May 10 – end of May 2027. Please ensure your passport and schedule are clear for this period.</p>
+
+        <div class="disclaimer-section">
+          <div class="disclaimer-subhead">How Hajj Packages Work (Nusuk)</div>
+          <p>Nusuk is the <strong>official and only platform</strong> for booking Hajj packages for western pilgrims. All packages must be booked through Nusuk and are provided by one of the 12 Saudi-authorized service providers.</p>
+        </div>
+
+        <div class="disclaimer-section">
+          <div class="disclaimer-subhead">Key Updates for Hajj 2026</div>
+          <ul>
+            <li><strong>Fixed quotas:</strong> Each authorized provider has a set number of seats tied directly to available visas. If a package is listed on Nusuk, it has a confirmed visa attached — there will be no listings without guaranteed availability.</li>
+            <li><strong>One main release phase:</strong> All packages (with and without flights) will be released in a single phase, helping pilgrims plan with less uncertainty.</li>
+            <li><strong>Flexible camp options:</strong> A single package may now offer both camp types — Majar Al Kabsh (premium, ~5,500 spots) and Mina Al-Muaisim (standard, ~52,000 spots) — bookable on a first-come, first-served basis.</li>
+          </ul>
+        </div>
+
+        <div class="disclaimer-section">
+          <div class="disclaimer-subhead">Our Role</div>
+          <p>Muslim World Adventures acts as your guide and support — helping you navigate the Nusuk process, understand your options, and prepare spiritually and logistically. Timing and preparation are essential, as availability is limited and competitive.</p>
+          <p><strong>Your experienced Hajj guides:</strong> Waleed Gabr &amp; Morad Awad</p>
+        </div>
+
+        <p class="disclaimer-source">Source: <a href="https://dstworldtravel.com/2025/12/04/hajj2026/" target="_blank" rel="noopener">dstworldtravel.com — What's New for Hajj 2026/1447</a></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="section" style="padding: 24px 36px;">
+        <div class="actions">
+          <button type="submit">Submit registration</button>
+          <button type="reset">Clear form</button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Success -->
+  <div id="success">
+    <div class="tick">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Registration received</h2>
+    <p>JazakAllah Khair. You've been added to the Muslim World Adventures Hajj 2027 / 1448H interest list.<br>We will be in touch with package details and next steps soon.</p>
+  </div>
+</main>
+
+<footer>
+  Muslim World Adventures &nbsp;·&nbsp; Hajj 2027 / 1448H &nbsp;·&nbsp; Interest Registration
+</footer>
+
+<script>
+  const form = document.getElementById('reg-form');
+  const formCard = document.getElementById('form-card');
+  const success = document.getElementById('success');
+
+  function validateField(id, condition) {
+    const el = document.getElementById(id);
+    if (!el) return condition;
+    el.classList.toggle('invalid', !condition);
+    return condition;
+  }
+
+  function validateRadio(name, fieldId) {
+    const checked = form.querySelector(`input[name="${name}"]:checked`);
+    const el = document.getElementById(fieldId);
+    if (el) el.classList.toggle('invalid', !checked);
+    return !!checked;
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name    = validateField('field-name',    form.name.value.trim().length > 1);
+    const mobile  = validateField('field-mobile',  form.mobile.value.trim().length > 4);
+    const email   = validateField('field-email',   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim()));
+    const city    = validateField('field-city',    form.city.value.trim().length > 1);
+    const countryRes  = validateField('field-country-residence', form.country_residence.value !== '');
+    const passportType = validateRadio('passport_type', 'field-passport-type');
+    const performedHajj = validateRadio('performed_hajj', 'field-performed-hajj');
+    const hajjYes = form.querySelector('input[name="performed_hajj"]:checked')?.value === 'yes';
+    const hajjYear = hajjYes
+      ? validateField('field-hajj-year', document.getElementById('hajj-year').value.trim().length === 4)
+      : true;
+    const size    = validateRadio('group_size',    'field-group-size');
+    const occupancy = validateRadio('occupancy', 'field-occupancy');
+    const departure = validateField('field-departure', form.departure.value !== '');
+    const departureCity = validateField('field-departure-city', form.departure_city.value.trim().length > 1);
+    const departureState = validateField('field-departure-state', form.departure_state.value.trim().length > 1);
+    const budget    = validateRadio('budget', 'field-budget');
+    const gateway   = validateField('field-gateway', form.gateway.value !== '');
+
+    const specialNeeds = validateRadio('special_needs', 'field-special-needs');
+    const specialNeedsYes = form.querySelector('input[name="special_needs"]:checked')?.value === 'yes';
+    const specialNeedsDetail = specialNeedsYes
+      ? validateField('field-special-needs-detail', document.getElementById('special-needs-detail').value.trim().length > 2)
+      : true;
+
+    if (name && mobile && email && city && countryRes && passportType && performedHajj && hajjYear && size && occupancy && departure && departureCity && departureState && budget && gateway && specialNeeds && specialNeedsDetail) {
+      formCard.style.display = 'none';
+      success.style.display  = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      // Scroll to first error
+      const firstError = form.querySelector('.invalid');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // Show/hide Hajj year
+  form.querySelectorAll('input[name="performed_hajj"]').forEach(el => {
+    el.addEventListener('change', () => {
+      const yearField = document.getElementById('field-hajj-year');
+      yearField.style.display = el.value === 'yes' ? 'block' : 'none';
+      if (el.value === 'no') yearField.classList.remove('invalid');
+    });
+  });
+
+  // Show/hide special needs detail
+  form.querySelectorAll('input[name="special_needs"]').forEach(el => {
+    el.addEventListener('change', () => {
+      const detail = document.getElementById('field-special-needs-detail');
+      detail.style.display = el.value === 'yes' ? 'block' : 'none';
+      if (el.value === 'no') {
+        document.getElementById('field-special-needs-detail').classList.remove('invalid');
+      }
+    });
+  });
+
+  // Clear validation state on input
+  form.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', () => {
+      const field = el.closest('.field');
+      if (field) field.classList.remove('invalid');
+    });
+    el.addEventListener('change', () => {
+      const field = el.closest('.field');
+      if (field) field.classList.remove('invalid');
+    });
+  });
+</script>
+
+</body>
+</html>
