@@ -803,6 +803,43 @@
       : true;
 
     if (name && mobile && email && city && countryRes && passportType && performedHajj && hajjYear && size && occupancy && departure && departureCity && departureState && budget && gateway && specialNeeds && specialNeedsDetail) {
+
+      // Collect form data
+      var payload = {
+        name:                form.name.value.trim(),
+        mobile:              form.mobile.value.trim(),
+        email:               form.email.value.trim(),
+        city:                form.city.value.trim(),
+        country_residence:   form.country_residence.value,
+        passport_type:       form.querySelector('input[name="passport_type"]:checked')?.value || '',
+        performed_hajj:      form.querySelector('input[name="performed_hajj"]:checked')?.value || '',
+        hajj_year:           document.getElementById('hajj-year').value.trim(),
+        group_size:          form.querySelector('input[name="group_size"]:checked')?.value || '',
+        occupancy:           form.querySelector('input[name="occupancy"]:checked')?.value || '',
+        budget:              form.querySelector('input[name="budget"]:checked')?.value || '',
+        departure:           form.departure.value,
+        departure_city:      form.departure_city.value.trim(),
+        departure_state:     form.departure_state.value.trim(),
+        gateway:             form.gateway.value,
+        masjid_name:         form.masjid_name.value.trim(),
+        masjid_city:         form.masjid_city.value.trim(),
+        masjid_state:        form.masjid_state.value.trim(),
+        special_needs:       form.querySelector('input[name="special_needs"]:checked')?.value || '',
+        special_needs_detail: document.getElementById('special-needs-detail').value.trim()
+      };
+
+      // Submit to Google Sheets
+      var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyNrsWJNaRUxPCE4fj1zfUdgJ-Gwgxpm1YIlJ0ez5qBos31u-SAT59QTE15B-zhHW1Jvg/exec';
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(function(err) {
+        console.warn('Submission error:', err);
+      });
+
       formCard.style.display = 'none';
       success.style.display  = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
